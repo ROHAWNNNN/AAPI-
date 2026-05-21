@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Tehreem! 🎂</title>
+    <!-- Canvas Confetti Library for Modern Effects -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts for Elegant Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Poppins:wght=300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff6b81;
+            --secondary: #ff7675;
+            --bg: #fff5f6;
+            --dark: #2d3436;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: white;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            padding: 8px 16px;
+            font-weight: 600;
+            color: #b2bec3;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 20px;
+        }
+
+        nav button.active, nav button:hover {
+            color: white;
+            background: var(--primary);
+        }
+
+        /* Secret Button styling - hidden initially */
+        #btn-surprise {
+            display: none;
+            background: #6c5ce7;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Pages/Sections */
+        .page {
+            display: none;
+            min-height: 85vh;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1.birthday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Page 1: Home/Welcome */
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin: 30px 0;
+            display: inline-block;
+        }
+        .gift-box:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Page 2: Modern 3D Flip Cards (No Pop-ups!) */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 280px;
+            height: 380px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, #ff7675, #ff6b81);
+            color: white;
+        }
+
+        .flip-card-back {
+            background: white;
+            color: var(--dark);
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary);
+        }
+
+        .card-icon { font-size: 50px; margin-bottom: 10px; }
+
+        /* Page 3: Game (Catch Hearts) */
+        #game-container {
+            width: 100%;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 3px dashed var(--primary);
+            margin-top: 20px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+        .game-heart {
+            position: absolute;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(500px); }
+        }
+        .score-board {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .target-text {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+
+        /* Boxes for Content */
+        .wishes-box, .surprise-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: inline-block;
+            max-width: 600px;
+            margin-top: 30px;
+        }
+
+        .surprise-box {
+            border: 3px solid #6c5ce7;
+            background: #f9f8ff;
+        }
+
+        /* Custom Button */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+        .btn:hover { background: #e84393; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu (5 Tabs Including Secret Surprise) -->
+    <nav>
+        <button onclick="showPage('home')" id="btn-home" class="active">🎉 Welcome</button>
+        <button onclick="showPage('cards')" id="btn-cards">🎁 Tehreem's Cards</button>
+        <button onclick="showPage('game')" id="btn-game">🎮 Heart Game</button>
+        <button onclick="showPage('wishes')" id="btn-wishes">✉️ Birthday Wish</button>
+        <!-- This 5th button unlocks dynamically after scoring 15 points -->
+        <button onclick="showPage('surprise')" id="btn-surprise">🔮 Hidden Surprise!</button>
+    </nav>
+
+    <!-- Page 1: Home -->
+    <section id="home" class="page active">
+        <h1 class="birthday-title">Happy Birthday, Tehreem! ❤️</h1>
+        <p>Ghar ki sab se cool cousin ke liye aik special digital treat! Click the gift below.</p>
+        <div class="gift-box" onclick="triggerConfetti()">🎁</div>
+        <br>
+        <button class="btn" onclick="showPage('cards')">Explore Surprise ✨</button>
+    </section>
+
+    <!-- Page 2: Modern 3D Cards -->
+    <section id="cards" class="page">
+        <h1 class="birthday-title">Cuz' Special Cards</h1>
+        <p style="margin-bottom: 20px;">Cards ke upar cursor le kar jayein ya tap karein twist dekhne ke liye! 😎</p>
+        
+        <div class="card-container">
+            <!-- Card 1 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="card-icon">😎</div>
+                        <h3>The Best Cousin</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Partners in Crime</h3>
+                        <p style="margin-top: 15px;">Tehreem, family gatherings aapke bina bilkul adhoori aur boring hoti hain. Thank you for always being the fun element!</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="card-icon">🤫</div>
+                        <h3>Secret Keeper</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>The Vault</h3>
+                        <p style="margin-top: 15px;">Meri saari fuzool baatein aur secrets sunne ka shukriya. Yeh umeed hai ke woh saare raaz mere tak hi rahenge! 😂</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="card-icon">🍰</div>
+                        <h3>Treat Pending!</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Whistleblower</h3>
+                        <p style="margin-top: 15px;">Birthday toh theek hai, lekin treat kab mil rahi hai? May this year bring you massive joy and a lot of food! 🍕</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Game -->
+    <section id="game" class="page">
+        <h1 class="birthday-title">Catch The Hearts</h1>
+        <p>Tehreem, let's see aapka reflex kitna tez hai! Falling hearts ko catch karein.</p>
+        <p class="target-text">🎯 <strong>Target: Get 15 Points to unlock a secret surprise!</strong></p>
+        <div class="score-board">Score: <span id="score">0</span>/15</div>
+        <button class="btn" id="start-game-btn" onclick="startGame()">Play Game 🎮</button>
+        <div id="game-container" style="display:none;"></div>
+    </section>
+
+    <!-- Page 4: Birthday Wishes -->
+    <section id="wishes" class="page">
+        <h1 class="birthday-title">Happy Birthday, Tehreem!</h1>
+        <div class="wishes-box">
+            <p style="font-size: 1.2rem; line-height: 1.8; font-style: italic;">
+                "Dear Tehreem, wishing you a fabulous birthday filled with laughter, great food, and awesome gifts. You're an incredible cousin and friend. May this year ahead be your best one yet! Happy Birthday! 🎂🎉✨"
+            </p>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            <p style="font-weight: bold; color: var(--primary);">Made with total dedication by your cousin! 🙌</p>
+        </div>
+    </section>
+
+    <!-- Page 5: Hidden Surprise Page (Unlocks after game score >= 15) -->
+    <section id="surprise" class="page">
+        <h1 class="birthday-title" style="color: #6c5ce7;">✨ Secret Unlocked! ✨</h1>
+        <div class="surprise-box">
+            <span style="font-size: 70px;">🏆</span>
+            <h2 style="margin: 15px 0; color: #6c5ce7;">Congratulations Tehreem!</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: #2d3436;">
+                Aap ne game jeet li hai! Kyunki aap humari VIP Cousin hain, aapka winning prize yeh hai ke: <br>
+                <strong>"Aapko meri taraf se aik zabardast ice-cream treat ya chocolate box milta hai (Condition: Bill aap pay karengi! 😜)"</strong>
+            </p>
+            <p style="margin-top: 15px; font-weight: bold; color: #ff6b81;">Happy Birthday once again, Level Clear! 🥳🎉</p>
+        </div>
+    </section>
+
+    <!-- JavaScript Controls -->
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('btn-' + pageId).classList.add('active');
+
+            if(pageId === 'home' || pageId === 'wishes' || pageId === 'cards' || pageId === 'surprise') {
+                triggerConfetti();
+            }
+            
+            if(pageId !== 'game') {
+                endGame();
+            }
+        }
+
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#ff6b81', '#ff7675', '#fdcb6e', '#00cec9', '#a29bfe']
+            });
+        }
+
+        // Special Mega Blast for winning
+        function triggerMegaConfetti() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        window.onload = function() {
+            triggerConfetti();
+        };
+
+        // Game Functions
+        let score = 0;
+        let gameInterval;
+        let gameActive = false;
+
+        function startGame() {
+            score = 0;
+            document.getElementById('score').innerText = score;
+            document.getElementById('start-game-btn').style.display = 'none';
+            const container = document.getElementById('game-container');
+            container.style.display = 'block';
+            container.innerHTML = '';
+            gameActive = true;
+
+            gameInterval = setInterval(() => {
+                if(!gameActive) return;
+                createHeart();
+            }, 800);
+        }
+
+        function createHeart() {
+            const container = document.getElementById('game-container');
+            if (!container) return;
+            const heart = document.createElement('div');
+            heart.classList.add('game-heart');
+            heart.innerText = '❤️';
+            
+            const xPos = Math.random() * (container.clientWidth - 40);
+            heart.style.left = xPos + 'px';
+            heart.style.top = '0px';
+            
+            const duration = Math.random() * 2 + 2; 
+            heart.style.animationDuration = duration + 's';
+
+            heart.addEventListener('mousedown', () => {
+                if(!gameActive) return;
+                score++;
+                document.getElementById('score').innerText = score;
+                triggerConfettiParticle(heart.offsetLeft, heart.offsetTop);
+                heart.remove();
+
+                // Check for the surprise trigger
+                if (score >= 15) {
+                    handleGameWin();
+                }
+            });
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                if(heart.parentNode) {
+                    heart.remove();
+                }
+            }, duration * 1000);
+        }
+
+        function triggerConfettiParticle(x, y) {
+            confetti({
+                particleCount: 15,
+                spread: 40,
+                origin: { x: x / window.innerWidth, y: (y + 150) / window.innerHeight }
+            });
+        }
+
+        function handleGameWin() {
+            endGame();
+            triggerMegaConfetti();
+            
+            // Show the hidden 5th tab button in Navbar
+            const surpriseBtn = document.getElementById('btn-surprise');
+            surpriseBtn.style.display = 'inline-block';
+            
+            // Instantly redirect to the Secret Surprise Page
+            setTimeout(() => {
+                showPage('surprise');
+            }, 500);
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(gameInterval);
+            const btn = document.getElementById('start-game-btn');
+            const container = document.getElementById('game-container');
+            if(btn) btn.style.display = 'inline-block';
+            if(container) container.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
